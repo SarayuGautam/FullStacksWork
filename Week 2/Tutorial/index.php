@@ -9,6 +9,8 @@
     <h1>Week 2 - Advanced PHP</h1>
     <p>Full Stack Web Development - Week 2 Tutorial</p>
     <?php
+        require_once 'functions.php';
+
         $categories = ["Laptops", "Phones", "Accessories", "Audio"];
 
         echo "<ul>";
@@ -48,10 +50,16 @@
         $products = [
             ["id"=>101, "name"=>"Wireless Mouse", "category"=>"Accessories", "price"=>850, "stock"=>12],
             ["id"=>102, "name"=>"USB-C Cable", "category"=>"Accessories", "price"=>350, "stock"=>25],
-            ["id"=>102, "name"=>"Lenovo Yoga", "category"=>"Laptop", "price"=>150000, "stock"=>10],
-            ["id"=>102, "name"=>"Iphone Charger", "category"=>"Charging Equipment", "price"=>1500, "stock"=>5],
+            ["id"=>103, "name"=>"Lenovo Yoga", "category"=>"Laptop", "price"=>150000, "stock"=>10],
+            ["id"=>104, "name"=>"Iphone Charger", "category"=>"Charging Equipment", "price"=>1500, "stock"=>5],
             // Add at least three more products
         ];
+
+        $expensiveProducts = array_filter(
+            $products,
+            fn($product)=>$product["price"]>500
+        );
+
 
 ?>
 
@@ -68,6 +76,15 @@
 <?      endforeach;?>
 <br>
 <?      endforeach;?>
+
+<h2>Expensive Products:</h2>
+
+    <? foreach($expensiveProducts as $expensiveProduct): ?>
+
+        <p><?=$expensiveProduct["name"]?></p>
+        <p><?=formatPrice($expensiveProduct["price"])?></p>
+
+    <? endforeach; ?>
 
 </body>
 </html>

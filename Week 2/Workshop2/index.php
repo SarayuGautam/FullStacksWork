@@ -7,16 +7,21 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
   <header class="site-header">
     <a href="#home" class="logo">Sarayu<span> - The Study Portal</span></a>
+
     <nav>
       <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#courses">Courses</a></li>
-        <li><a href="#resources">Resources</a></li>
-        <li><a href="#media">Media</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <? $navItems= ["Home","Courses","Resources","Media","Contact"];
+
+        foreach($navItems as $navItem):
+
+        ?>
+
+        <li><a href="#<?= strtolower($navItem)?>"><?= $navItem?></a></li>
+
+
+        <? endforeach ;?>
       </ul>
     </nav>
   </header>
@@ -34,65 +39,40 @@
         <img src="images/hero.jpg" alt="Student working on a laptop at a desk">
       </section>
 
-      <?
-
-        $courses = [
-
-          ["name"=>"Web Development Basics",
-          "image"=>"images/course-web.jpg",
-          "alt"=>"Laptop screen showing HTML code in an editor",
-           "description"=>"Build your first web pages with HTML and CSS, from layout to responsive UI.","level"=>"Beginner","length"=>"6weeks"],
-
-          ["name"=>"Introduction to Databases",
-          "image"=>"images/course-db.jpg",
-          "Database server images", "description"=>"Design tables, write SQL queries and connect a database to a website.","level"=>"Beginner","length"=>"5weeks"],
-
-           ["name"=>"Programming with JavaScript",
-           "image"=>"images/course-js.jpg", "alt"=>"Code example showing JavaScript", "description"=>"Make pages interactive with variables, functions, events and the DOM.","level"=>"Intermediate","length"=>"10weeks"],
-
-        ];
-
-        $begineerCourses = array_filter($courses, fn($course)=>$course["level"]==="Beginner");
-
-        $listOfCourses = array_map(fn($course)=>$course["name"]." ".'($course["length"])', $courses);
-
-      ?>
-
       <section id="courses">
         <h2>Featured Courses</h2>
         <p>Start with one of our most popular courses. Each one has weekly notes, exercises and a short quiz.</p>
         <div class="card-group">
-          <? foreach($courses as $course):?>
-              <article class="course-card">
-                <img src='<?=$course["image"]?>' alt='<?=$course["alt"]?>'>
-                <h3><?=$course["name"]?></h3>
-                <p><?=$course["description"]?></p>
-                <ul class="course-meta">
-                  <li>Level: <?=$course["level"]?></li>
-                  <li>Length: <?=$course["length"]?></li>
-                </ul>
-                <a href="#resources">See resources</a>
-              </article>
-          <?endforeach;?>
-        </div>
-      </section>
-
-      <section id="begineer-courses">
-        <h2>Begineer Courses</h2>
-        <p>For Learning Basics of Tech</p>
-        <div class="card-group">
-          <? foreach($begineerCourses as $course):?>
-              <article class="course-card">
-                <img src='<?=$course["image"]?>' alt='<?=$course["alt"]?>'>
-                <h3><?=$course["name"]?></h3>
-                <p><?=$course["description"]?></p>
-                <ul class="course-meta">
-                  <li>Level: <?=$course["level"]?></li>
-                  <li>Length: <?=$course["length"]?></li>
-                </ul>
-                <a href="#resources">See resources</a>
-              </article>
-          <?endforeach;?>
+          <article class="course-card">
+            <img src="images/course-web.jpg" alt="Laptop screen showing HTML code in an editor">
+            <h3>Web Development Basics</h3>
+            <p>Build your first web pages with HTML and CSS, from structure to responsive layout.</p>
+            <ul class="course-meta">
+              <li>Level: Beginner</li>
+              <li>Length: 6 weeks</li>
+            </ul>
+            <a href="#resources">See resources</a>
+          </article>
+          <article class="course-card">
+            <img src="images/course-db.jpg" alt="Rows of database servers with blinking lights">
+            <h3>Introduction to Databases</h3>
+            <p>Design tables, write SQL queries and connect a database to a website.</p>
+            <ul class="course-meta">
+              <li>Level: Beginner</li>
+              <li>Length: 5 weeks</li>
+            </ul>
+            <a href="#resources">See resources</a>
+          </article>
+          <article class="course-card">
+            <img src="images/course-js.jpg" alt="JavaScript code on a dark editor screen">
+            <h3>Programming with JavaScript</h3>
+            <p>Make pages interactive with variables, functions, events and the DOM.</p>
+            <ul class="course-meta">
+              <li>Level: Intermediate</li>
+              <li>Length: 8 weeks</li>
+            </ul>
+            <a href="#resources">See resources</a>
+          </article>
         </div>
       </section>
 
